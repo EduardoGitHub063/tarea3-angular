@@ -1,0 +1,12 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <input type="text" formControlName="nombre" placeholder="Nombre">
+  <div *ngIf="hasError('nombre','required')">Nombre requerido</div>
+
+  <input type="text" formControlName="descripcion" placeholder="Descripción">
+  <div *ngIf="hasError('descripcion','required')">Descripción requerida</div>
+  <div *ngIf="hasError('descripcion','minLen')">
+    Debe tener mínimo {{form.controls['descripcion'].errors?.['minLen']?.requiredLength}} caracteres
+  </div>
+
+  <button type="submit">Agregar</button>
+</form>

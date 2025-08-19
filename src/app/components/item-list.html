@@ -1,0 +1,10 @@
+<item-form (crear)="onCrear($event)"></item-form>
+
+<ul>
+  <li *ngFor="let i of items$ | async">
+    {{i.nombre}} - {{i.descripcion}} | 👍 {{i.votosPos}} | 👎 {{i.votosNeg}}
+    <button (click)="up(i)">👍</button>
+    <button (click)="down(i)">👎</button>
+    <button (click)="remove(i)">❌</button>
+  </li>
+</ul>
